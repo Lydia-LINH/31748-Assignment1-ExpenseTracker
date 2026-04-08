@@ -99,17 +99,16 @@ Follow these steps to deploy the application locally:
 
 2.  **Server Setup:**
     * Navigate to the project root directory in your terminal.
+    * Navigate to the backend directory:
+        ```bash
+       cd backend
+        ```
     * Install necessary dependencies (Express, MySQL, etc.):
         ```bash
         npm install
         ```
 
 3.  **Launching the App:**
-    * Navigate to the backend directory:
-        ```bash
-       cd backend
-        ```
-
     * Start the Node.js server:
         ```bash
         node server.js
