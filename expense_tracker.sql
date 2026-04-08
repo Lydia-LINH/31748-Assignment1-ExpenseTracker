@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS expense_tracker;
+
+USE expense_tracker;
+
+CREATE TABLE IF NOT EXISTS transactions (
+    id INT NOT NULL AUTO_INCREMENT,
+    date DATE NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    type VARCHAR(20) NOT NULL,
+    amount DECIMAL(10, 2) NOT NULL,
+    note TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

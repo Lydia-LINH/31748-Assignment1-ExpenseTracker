@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="home.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+  <!-- Sidebar code -->
+  <button id="type-btn" class="type-btn">
+    <img src="./note.png" alt="" width="40px">
+  </button>
+
+  <aside id="category-sidebar" class="sidebar">
+    <div class="sidebar-header">TYPE</div>
+    <ul class="category-list">
+  <li class="category-item" data-category="ALL">
+    <img src="./All.png" class="category-item-img" alt="">
+    ALL
+  </li>
+  <li class="category-item" data-category="SALARY">
+    <img src="./salary.png" class="category-item-img" alt="">
+    SALARY
+  </li>
+  <li class="category-item" data-category="FOOD">
+    <img src="./bowl-line.png" class="category-item-img" alt="">
+    FOOD
+  </li>
+  <li class="category-item" data-category="TRANSPORTATION">
+    <img src="./bus.png" class="category-item-img" alt="">
+    TRANSPORTATION
+  </li>
+  <li class="category-item" data-category="HOUSING">
+    <img src="./house.png" class="category-item-img" alt="">
+    HOUSING
+  </li>
+  <li class="category-item" data-category="HEALTHCARE">
+    <img src="./health.png" class="category-item-img" alt="">
+    HEALTHCARE
+  </li>
+  <li class="category-item" data-category="ENTERTAINMENT">
+    <img src="./entertainment.png" class="category-item-img" alt="">
+    ENTERTAINMENT
+  </li>
+</ul>
+    </ul>
+  </aside>
+
+  <!-- Dark Zone -->
+  <div id="overlay" class="overlay"></div>
+
+  <h1>Expense Tracker</h1>
+
+  <div class="filter-box">
+  <div class="filter-item">
+    <span>Transaction Type</span>
+    <select id="filter-type">
+    <option value="all">ALL</option>
+    <option value="EXPENSE">EXPENSE</option>
+    <option value="INCOME">INCOME</option>
+</select>
+  </div>
+  
+  <div class="filter-item">
+    <span>Start Date</span>
+    <input type="date" id="filter-start-date">
+  </div>
+  <div class="filter-item">
+    <span>End Date</span>
+    <input type="date" id="filter-end-date">
+  </div>
+
+<!-- Three buttons -->
+
+  <div class="filter-btn">
+    <button id="table-refresh" class="table-btn">
+      <i class="fas fa-sync"></i>
+      <img src="./refresh.png" alt="" class="table-btn-img">
+    </button>
+
+     <button id="table-plus" class="table-btn table-plus">
+      <img src="./plus.png" alt="" class="table-btn-img">
+    </button>
+    </div>
+
+  <div class="search-container" style="display: flex; align-items: left;">
+    <input type="text" id="filter-search" placeholder="Search title, category, note..." class="search-input">
+    <button id="table-search" class="table-btn">
+        <img src="./search.png" alt="" class="table-btn-img">
+    </button>
+
+</div>
+
+   
+  
+</div>
+
+<div class="summary-container">
+    <div class="card income">
+        <h3>INCOME</h3>
+        <p id="total-income">$0.00</p>
+    </div>
+    <div class="card expense">
+        <h3>EXPENSE</h3>
+        <p id="total-expense">$0.00</p>
+    </div>
+    <div class="card balance">
+        <h3>BALANCE</h3>
+        <p id="total-balance">$0.00</p>
+    </div>
+</div>
+
+<div class="charts-section">
+    <div class="chart-box">
+        <canvas id="categoryChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <canvas id="trendChart"></canvas>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" id="close-modal" onclick="closeModal()">&times;</span>
+    <h2>Add New Transaction</h2>
+
+    
+<form id="transaction-form">
+    <input type="hidden" id="modal-id" value="">
+
+    <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="modal-date" required>
+    </div>
+
+    <div class="form-group">
+    <label for="modal-title">Title</label>
+    <input type="text" id="modal-title" placeholder="e.g. UTS Tuition" required>
+    </div>
+
+    <div class="form-group">
+        <label>Amount</label>
+        <input type="number" id="modal-amount" placeholder="0" step="0.01" required>
+    </div>
+
+    <div class="form-group">
+        <label>Transaction Type</label>
+        <div class="type-switcher">
+            <button type="button" id="btn-expense" class="type-btn active" onclick="setType('EXPENSE')">Expense</button>
+            <button type="button" id="btn-income" class="type-btn" onclick="setType('INCOME')">Income</button>
+        </div>
+        <input type="hidden" id="modal-type" value="EXPENSE">
+    </div>
+
+    <div class="form-group">
+        <label>Category</label>
+        <select id="modal-category" required>
+            <option value="FOOD">FOOD</option>
+            <option value="TRANSPORTATION">TRANSPORTATION</option>
+            <option value="SHOPPING">SHOPPING</option>
+            <option value="ENTERTAINMENT">ENTERTAINMENT</option>
+            <option value="HEALTHCARE">HEALTHCARE</option>
+            <option value="SALARY">SALARY</option>
+            <option value="HOUSING">HOUSING</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Note</label>
+        <input type="text" id="modal-note" placeholder="What was this for?">
+    </div>
+
+    <button type="submit" id="save-bill" class="save-btn">Save Transaction</button>
+
+  </form> 
+  </div>
+</div>
+
+<section class="table-section">
+  <div class="table-container">
+    <table class="bill-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Note</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="bill-table-body">
+        </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="pagination">
+  <span>Total: <span id="total-count">0</span> items</span>
+  <button onclick="prevPage()">Previous</button>
+  <span id="current-page">1</span>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<script src="./home.js"></script>
+
+</body>
+</html>
+

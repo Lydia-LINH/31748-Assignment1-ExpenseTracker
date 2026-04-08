@@ -1,0 +1,411 @@
+
+
+h1{
+  text-align: center; /* Center the text horizontally */
+  font-family: Helvetica;/* Change font */
+  margin-bottom: 1%; /* Leave space between the query area below. */
+  margin-top: 20px; /* Leave space above. */
+}
+
+.filter-box{
+  display:flex; /* Use flex layout */
+  flex-wrap: wrap; /* Make child elements wrap */
+  align-items: center; /* Center child elements vertically */
+  justify-content: center; /* Center the element horizontally */
+  gap: 3px;
+
+}
+
+.filter-item{
+  display: flex; /* Put the labels and input boxes on one line */
+  margin: 6px; /* Leave space between each query item */
+  /* gap: 2px;  */
+  align-items: center; /* Center the labels and input boxes vertically */
+  border: 1px solid #dcdfe6; /* Add a border */
+  border-radius: 6px; /* Rounded corners */
+  overflow: hidden; /* Hide overflow */
+  font-family: Helvetica;/* Change font */
+  font-weight: bold;
+}
+
+/* Left side text part */
+.filter-item span {
+  background-color: #f5f7fa;
+  padding: 5px 7px;
+  height: 100%; /* Fill the container height with the text */
+  display: flex; /* Use flex layout */
+  align-items: center; /* Center text vertically */
+  border-right: 1px solid #dcdfe6; /* Add right border */
+} 
+
+.filter-item select, .filter-item input {
+  border: none; /* Remove default borders */
+  padding: 5px 10px; 
+  align-items: stretch;
+  outline: none; /* Remove the focus border of the input box */
+}
+
+.table-search{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -10px;
+}
+
+/* Basic style for search box */
+#filter-search {
+    width: 0;           /* Initial width is 0 */
+    opacity: 0;         /* Initially transparent */
+    padding: 0;
+    border: 1px solid transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transition animation */
+    outline: none;
+    border-radius: 20px;
+    background-color: #f5f5f5;
+}
+
+/* Appearance when JS adds the .active class */
+#filter-search.active {
+    width: 200px;       /* Width after popping out */
+    opacity: 1;         /* Make visible */
+    padding: 6px 15px;
+    border: 1px solid #4672f5;
+    margin-right: 10px;
+}
+
+.type-btn{
+  background-color: transparent; /* Transparent background */
+  border: none; /* Remove default border */;
+}
+
+.sidebar{
+  position: fixed; /* Fixed position */
+  top: 0;
+  left: 0;
+  width: 200px; /* Sidebar width */
+  height: 100%; /* Fill the entire height */
+  background-color: #f5f7fa; /* Background color */
+  box-shadow: 2px 0 12px rgba(0,0,0,0.1); /* Add shadow */
+  z-index: 1001;
+
+  transform: translateX(-100%); /* Initially hide sidebar */
+  transition: transform 0.2s ease; /* Add transition effect */
+}
+
+/* Slide into the screen when the sidebar has the .show class */
+.sidebar.show{
+  transform: translateX(0);
+}
+
+.sidebar-header{
+  padding: 0px 0px;
+  display: flex;         /* [Core] Enable flex layout */
+  margin-top: 20px;
+  margin-bottom: 0px;
+  justify-content: center; /* [Core] Center horizontally */
+  align-items: center;   /* [Core] Center vertically */
+  font-family: Helvetica;
+  font-weight: bolder;
+  font-size: larger;
+}
+
+.category-list{
+  padding:0px; /* Remove default padding */
+}
+
+.category-item{
+  padding: 10px 20px; /* Padding */
+  list-style: none; /* Remove default list style */
+  cursor: pointer; /* Show pointer on hover */
+  transition: background-color 0.2s; /* Add transition effect */
+  display: flex;
+  align-items: center;
+  font-family: AKZidenzGrotesk; /* Change font */
+  font-size: small;
+  font-weight: bold;
+}
+
+.category-item-img{
+  margin-bottom: -1px;
+  height: 15px;
+  padding-right: 5px;
+}
+
+.category-item:hover {
+  background-color: #f0f0f0; /* Light gray */
+  color: #3767f2;            /* Text turns blue */
+}
+
+
+/* Overlay: darkens the background when sidebar appears */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.overlay.show {
+  display: block;
+}
+
+.table-btn{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: #3767f2;
+  margin: 2px;
+  box-shadow: 0 0 5px rgb(147, 145, 141);
+}
+
+.table-btn-img{
+  padding: 4px;
+  width: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.5px;
+}
+
+/* [Key] This is your wrapper container */
+.table-container {
+  border: 3px solid #333333; /* Moved border from table to here */
+  border-radius: 15px;      /* Set border radius here */
+  overflow: hidden;         /* [Essential] Cut off the sharp corners of the internal table */
+  margin: 10px 40px;
+  background-color: rgb(255, 255, 255);
+}
+
+/* Table body */
+.bill-table {
+  width: 100%;
+  border-collapse: collapse; /* Merge internal borders */
+  /* box-shadow: 0 0 10px rgb(79, 79, 79); */
+}
+
+/* Internal cell lines (only inside, not outside) */
+.bill-table th {
+  background-color: #eef7ff;
+  padding: 4px 20px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid #cacaca; /* Keep only the bottom line for a cleaner look */
+  /* Remove border-radius here */
+  font-family: AKZidenzGrotesk; /* Change font */;
+}
+
+.bill-table td {
+  padding: 5px 20px;
+  text-align: center;
+  border-top: 1px solid #ececec;
+}
+
+.pagination{
+  display: flex;
+  justify-content: center;
+}
+
+/* Modal background overlay */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 9999; /* Ensure it is on the top layer */
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+  backdrop-filter: blur(5px); /* Frosted glass effect */
+}
+
+/* Modal main body */
+.modal-content {
+  background-color: white;
+  margin: 10% auto;
+  padding: 25px;
+  width: 350px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: modalSlide 0.3s ease; /* Pop-up animation */
+}
+
+@keyframes modalSlide {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.close-btn { font-size: 28px; cursor: pointer; color: #999; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box; /* Key: prevent input from overflowing the container */
+}
+
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #3767f2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.type-switcher {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.type-btn {
+    flex: 1;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    background-color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+/* Mouse hover effect */
+.type-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Key: style when selected (active) */
+.type-btn.active {
+    background-color: #3767f2; /* Your blue theme color */
+    color: white;
+    border-color: #3767f2;
+}
+
+/* Dashboard styles */
+.summary-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 20px 0;
+}
+.card {
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.income { background: #4d76f0; }
+.expense { background: #5d81ec; }
+.balance { background: #2448b5; }
+
+/* Chart section styles - height must be set */
+.charts-section {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap; /* Allow wrapping to prevent overcrowding */
+}
+
+.chart-box {
+    flex: 1;
+    min-width: 300px; /* Minimum width, wraps if too narrow */
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Inside each chart container */
+.chart-box canvas {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 280px; /* Limit maximum height */
+}
+
+/* Side-by-side charts on wider screens */
+@media (min-width: 768px) {
+    .charts-section {
+        flex-wrap: nowrap; /* Side-by-side on wide screens */
+    }
+    .chart-box {
+        flex: 1;
+    }
+}
+
+canvas {
+    width: 100% ;
+    height: 100% ;
+}
+
+.pagination {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end; /* Right-aligned, professional billing system style */
+    align-items: center;
+    gap: 10px;
+    color: #666;
+}
+
+.pagination button {
+    padding: 4px 12px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+}
+
+.pagination button:hover {
+    background: #f4f4f4;
+}
+
+.pagination {
+    display: flex;            /* Enable flex layout */
+    justify-content: center;  /* [Core] Center horizontally */
+    align-items: center;      /* Center vertically */
+    gap: 15px;                /* Spacing between elements */
+    margin: 30px 0;           /* Top and bottom spacing for breathing room */
+    width: 100%;              /* Ensure container takes full width for centering */
+}
+
+/* Highlight the current page number */
+#current-page {
+    font-family: Helvetica;/* Change font */
+    color: #4672f5;
+    min-width: 20px;          /* Prevent button jitter when number changes */
+    text-align: center;
+}
+
+/* Button styling refinement */
+.pagination button {
+    padding: 6px 16px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pagination button:hover {
+    background-color: #f0f0f0;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
